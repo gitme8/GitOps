@@ -1,0 +1,16 @@
+name: My First Workflow
+on:
+  workflow_dispatch:
+  #  push:
+  # branches:
+  #   - feature
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Welcome Message
+        run: echo "Hello GitHub Actions from feature branch"
+      - name: Print Date
+        run: date
+      - name: Print Current Directory
+        run: pwd
