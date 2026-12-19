@@ -1,0 +1,26 @@
+name: My First CI Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+    system-check:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout source code
+              uses: actions/checkout@v7
+              
+            - name: Welcome Message
+              run: echo "Hello from GitHub Actions! This is my first workflow."
+
+            - name: Check disk space
+              run: df -h
+
+            - name: Check memory usage
+              run: free -h
+
+            - name: Check current directory
+              run: pwd
+
