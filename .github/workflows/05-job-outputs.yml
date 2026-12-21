@@ -1,0 +1,27 @@
+
+name: Job Outputs Practice
+
+on:
+  workflow_dispatch:
+
+jobs:
+  generate:
+    name: Generate Application Version
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Generate version
+        id: version
+        run: echo "app_version=1.2.5" >> "$GITHUB_OUTPUT"
+
+    outputs:
+      app_version: ${{ steps.version.outputs.app_version }}
+
+  build:
+    name: Build Application
+    needs: generate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display version
+        run: echo "Building application version ${{ needs.generate.outputs.app_version }}"
