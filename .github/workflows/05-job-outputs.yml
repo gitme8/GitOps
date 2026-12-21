@@ -13,6 +13,7 @@ jobs:
       - name: Generate version
         id: version
         run: echo "app_version=2.0.0" >> "$GITHUB_OUTPUT"
+        run: echo "image_tag=payment-v2.0.0" >> "$GITHUB_OUTPUT"
 
     outputs:
       app_version: ${{ steps.version.outputs.app_version }}
@@ -25,3 +26,5 @@ jobs:
     steps:
       - name: Display version
         run: echo "Building application version ${{ needs.generate.outputs.app_version }}"
+      - name: Display image tag
+        run: echo "Building Docker image with tag ${{ needs.generate.outputs.image_tag }}"
