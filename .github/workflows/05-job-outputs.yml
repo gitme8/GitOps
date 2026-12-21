@@ -12,11 +12,13 @@ jobs:
     steps:
       - name: Generate version
         id: version
-        run: echo "app_version=2.0.0" >> "$GITHUB_OUTPUT"
-        run: echo "image_tag=payment-v2.0.0" >> "$GITHUB_OUTPUT"
+        run: |
+          echo "app_version=2.0.0" >> "$GITHUB_OUTPUT"
+          echo "image_tag=payment-v2.0.0" >> "$GITHUB_OUTPUT"
 
     outputs:
       app_version: ${{ steps.version.outputs.app_version }}
+      image_tag: ${{ steps.version.outputs.image_tag }}
 
   build:
     name: Build Application
