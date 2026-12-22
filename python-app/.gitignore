@@ -1,0 +1,10 @@
+
+# Python virtual environment
+.venv/
+
+# Python build directories
+build/
+dist/
+
+# Python package metadata
+*.egg-info/
