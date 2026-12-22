@@ -1,0 +1,40 @@
+
+name: Artifact Transfer Practice
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Create application package
+        run: |
+          mkdir -p output
+          echo "This is my payment application" > output/payment-service.txt
+          cd output
+          zip payment-service.zip payment-service.txt
+
+      - name: Upload application package
+        uses: actions/upload-artifact@v4
+        with:
+          name: payment-package
+          path: output/payment-service.zip
+
+  deploy:
+    name: Download and Verify Package
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download application package
+        uses: actions/download-artifact@v4
+        with:
+          name: payment-package
+
+      - name: Verify downloaded file
+        run: |
+          ls -l payment-package/
+          unzip -l payment-package/payment-service.zip
